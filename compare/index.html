@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#fcf8f2">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>绛庭 · 两版婚礼现场对照</title>
+<link rel="icon" href="../mark.svg">
+<style>
+:root{--wine:#731933;--ink:#381522;--gold:#956936;--rule:#dacec0;--paper:#fcf8f2;--serif:'Songti SC',STSong,'Noto Serif CJK SC',SimSun,serif;font:14px/1.6 'PingFang SC','Microsoft YaHei',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{padding:max(15px,env(safe-area-inset-top)) max(4vw,env(safe-area-inset-right)) max(18px,env(safe-area-inset-bottom)) max(4vw,env(safe-area-inset-left))}
+a,button{font:inherit;color:inherit;text-decoration:none;border:0;background:none;padding:0;cursor:pointer;touch-action:manipulation;white-space:nowrap}button:focus-visible,a:focus-visible{outline:2px solid #be8d4a;outline-offset:3px}
+button:hover,a:hover{color:var(--wine)}main,header,footer{max-width:1320px;margin:auto}
+header,header div,nav,.enter,.brand,.modes,.compareSmall,footer,.save,.meter,.jump{display:flex;align-items:center;gap:10px}
+header,footer,.compareSmall{justify-content:space-between}header{border-bottom:1px solid var(--rule);padding-bottom:14px}
+.brand{gap:9px}.brand img{width:32px;height:32px}.brand strong{font:600 28px/1 var(--serif);letter-spacing:3px;color:var(--wine)}header p{border-left:1px solid var(--rule);padding-left:16px;font:16px/1.5 var(--serif);letter-spacing:2px}
+.enter{background:var(--wine);border-radius:30px;color:var(--paper);padding:9px 18px;font-size:14px}.enter:hover{color:white;background:#550b23}
+main{padding:clamp(20px,4.4vh,58px) 0;display:grid;grid-template-columns:minmax(0,2.8fr) minmax(265px,1fr);gap:clamp(32px,4vw,60px);align-items:center}
+nav{gap:31px;margin:0 auto;font-size:15px}nav button{padding:8px 3px 7px;border-bottom:2px solid transparent;color:#876c73}
+nav button[aria-pressed=true]{color:var(--wine);border-color:var(--wine);font-weight:600}
+#stage{--at:47%;position:relative;overflow:hidden;aspect-ratio:1640/940;width:100%;background:#3c0d1c;isolation:isolate;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+#stage>img{position:absolute;inset:0;height:100%;width:100%;pointer-events:none}
+#old{clip-path:inset(0 calc(100% - var(--at)) 0 0)}
+#stage>span{position:absolute;top:18px;left:17px;background:#2b121db0;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:white;border:1px solid #fff4;border-radius:30px;padding:5px 15px;font-size:13px;pointer-events:none}
+#stage>span+span{left:auto;right:17px;background:#fff6e7ee;color:#5f1227}
+#cut{position:absolute;top:0;bottom:0;left:var(--at);width:2px;background:#fff7ec;box-shadow:0 0 10px #42112466;transform:translateX(-50%);pointer-events:none}
+#cut svg{position:absolute;top:53%;left:50%;transform:translate(-50%,-50%);background:#fff9f2;box-shadow:0 2px 15px #381a1f42;color:var(--wine);border-radius:50%;padding:9px;width:43px;height:43px}
+#slider{appearance:none;-webkit-appearance:none;opacity:0;position:absolute;inset:0;cursor:ew-resize;width:100%;height:100%;margin:0;touch-action:pan-y}
+#stage:has(:focus-visible){outline:3px solid var(--gold);outline-offset:3px}
+.compareSmall{margin-top:16px;color:#785b5e}
+.modes{padding:3px;gap:1px;background:#eee5de;border-radius:9px}
+.modes button{min-width:65px;padding:5px 14px;border-radius:7px;font-size:13px}
+.modes button[aria-pressed=true]{background:white;box-shadow:0 2px 5px #56253412;color:var(--wine);font-weight:600}
+.meter,.save{gap:8px;font-size:13px}.save{color:var(--wine);padding:8px 0}
+aside{min-width:0}small{color:var(--gold);font:14px/1.4 Georgia,serif;letter-spacing:2px}
+h1{font:600 clamp(28px,2.7vw,43px)/1.32 var(--serif);letter-spacing:.05em;margin:10px 0 19px;color:var(--wine)}
+#description{font-size:15px;line-height:1.95;color:#543a40;text-align:justify}
+#facts{margin:19px 0}
+#facts div{border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:center;gap:8px;padding:11px 0 12px;color:#705158}
+#facts div:last-child{border-bottom:1px solid var(--rule)}
+#facts b{font:normal 21px/1.3 Georgia,var(--serif);color:var(--wine);font-variant-numeric:tabular-nums}
+.jump{color:var(--wine);font-size:15px;font-weight:600;height:36px;display:inline-flex;border-bottom:1px solid #aa6272}
+footer{border-top:1px solid var(--rule);padding-top:15px;color:#80696b;font-size:13px;line-height:1.75}footer p{max-width:74ch}
+svg{flex-shrink:0}
+#retry{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffaf1;border-radius:24px;padding:12px 20px}
+@media(max-width:1000px){main{grid-template-columns:1fr;gap:30px}nav{gap:21px}aside{display:grid;grid-template-columns:1fr 1fr;gap:6px 38px}aside section{grid-column:1}#facts{grid-column:2;grid-row:1 / span 2;margin:0}.jump{justify-self:start}h1{margin:5px 0 9px}.compareSmall{margin-top:12px}}
+@media(max-width:740px){header{flex-wrap:wrap;gap:13px;padding-bottom:0}.brand strong{font-size:23px}.brand img{width:28px;height:28px}.brand{gap:6px}header p{font-size:14px;letter-spacing:.05em;padding-left:10px}.enter{font-size:12px;padding:8px 12px;gap:5px}nav{order:3;width:100%;gap:0;justify-content:space-around}nav button{font-size:14px;margin-bottom:-1px;padding:5px 12px 9px}
+main{padding:0 0 25px;gap:26px}.viewer{margin:0 -4vw}#stage>span{top:10px;left:12px;padding:3px 10px;font-size:11px}#stage>span+span{right:12px;left:auto}#cut svg{width:33px;height:33px;padding:6px}.compareSmall{margin:13px 4vw 0;gap:4px}.modes button{font-size:12px;min-width:0;padding:5px 10px}.meter{font-size:11px;gap:4px}.meter svg{width:14px}aside{display:block}small{font-size:11px}#description{font-size:14px;line-height:1.8}#facts{margin:14px 0 10px}#facts div{padding:8px 0}#facts b{font-size:18px}.jump{font-size:14px}footer{display:block;padding-top:12px;font-size:12px}.save{margin-top:5px}}
+@media(max-width:360px){.meter svg,header p{display:none}.modes button{padding:4px 8px}}
+@media(max-height:550px) and (orientation:landscape){body{padding-top:7px}header{padding-bottom:6px;flex-wrap:nowrap}header p{display:none}nav{order:0;width:auto;gap:12px}nav button{font-size:13px}.brand strong{font-size:20px}.enter{font-size:12px;padding:6px 10px}main{padding-top:9px;display:grid;grid-template-columns:minmax(0,1fr) minmax(178px,28%);gap:24px}.viewer{margin:0}#stage{max-width:calc((100svh - 116px) * 1.745);margin:auto}.compareSmall{margin:7px auto 0;justify-content:center}.meter{display:none}aside{display:block}aside small,#description{display:none}h1{font-size:20px}#facts{margin:10px 0}#facts div{font-size:12px;padding:6px 0}#facts b{font-size:15px}.jump{font-size:13px}}
+</style>
+</head>
+<body>
+<header>
+ <div><a class="brand" href="../"><img src="../mark.svg" alt=""><strong>绛庭</strong></a><p>同机位对照</p></div>
+ <nav aria-label="对照机位"><button data-scene="stage" aria-pressed="true">主舞台</button><button data-scene="gate" aria-pressed="false">迎宾花门</button><button data-scene="path" aria-pressed="false">仪式花径</button></nav>
+ <a class="enter" href="../?v=velvet-2">进入 3D 漫游 <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+</header>
+<main>
+ <section class="viewer" aria-label="两版模型效果">
+  <div id="stage">
+   <img id="fresh" src="stage-1.webp" alt="满宽方案主舞台">
+   <img id="old" src="stage-0.webp" alt="原方案主舞台">
+   <span id="l">原方案</span><span id="r">新方案</span>
+   <div id="cut"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg></div>
+   <input id="slider" aria-label="原方案可见比例" type="range" min="0" max="100" value="47">
+   <button hidden id="retry">重新加载对照图</button>
+  </div>
+  <div class="compareSmall">
+   <div class="modes"><button data-at="100" aria-pressed="false">原方案</button><button data-at="50" aria-pressed="true">对比</button><button data-at="0" aria-pressed="false">新方案</button></div>
+   <span class="meter"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 12h20m-4-4 4 4-4 4M6 8l-4 4 4 4M12 3v18"/></svg>左右拖动分界线</span>
+  </div>
+ </section>
+ <aside aria-live="polite" aria-atomic="true">
+  <section><small id="num"></small><h1 id="title"></h1><p id="description"></p></section><div id="facts"></div>
+  <a class="jump" id="jump" href="../?view=altar&amp;petals=1"><span id="action"></span><svg width="22" height="18" viewBox="0 0 26 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M0 9h24l-7-7m7 7-7 7"/></svg></a>
+ </aside>
+</main>
+<footer>
+ <p>两版均用同一机位、焦距和 24 席布局渲染。满宽舞台会挡住左门和通往后梯的侧道，搭建前须复核通行、玻璃棚边界和独立支撑条件。</p>
+ <a class="save" href="stages.jpg" download="绛庭-舞台对照.jpg"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 2v13m-5-5 5 5 5-5M3 15v6h18v-6"/></svg>保存舞台对照图</a>
+</footer>
+<script>
+const $=k=>document.getElementById(k)
+const scenes={
+ stage:['01','满宽仪式台','地台向左右各扩 1.25 米。左侧红幕在玻璃棚上下分段，米白高幕立在露天一侧。音箱移到两翼，用酒红透声网、侧花和烛灯遮挡。',[['地台宽度','4.50 → 7.00 m'],['白幕顶离地','3.15 → 4.80 m'],['红幕顶离地','4.20 m']],'altar&petals=1','看舞台与花瓣雨'],
+ gate:['02','花门上的缎结','保留深红团花和内侧白纱。在花门右上方系一只立体奶油白蝴蝶结，两条长尾顺着花柱垂到地面，留出中间的入场空间。',[['缎结宽度','约 1.40 m'],['结心离地','约 2.28 m'],['双尾长度','各约 2.40 m']],'bow','看缎面褶纹'],
+ path:['03','酒红丝带花径','沿黑毯铺一条宽缎带，曲线从入口延伸到踏步。红瓣散在两边，白瓣落在缎带上。动态花瓣雨可用漫游页的花朵按钮开关。',[['缎带成形宽','约 1.07 m'],['铺设长度','9.66 m'],['红白花瓣','3,500 ＋ 1,500 片']],'ribbon&petals=1','沿花径看布置']
+}
+const choices=[...document.querySelectorAll('[data-scene]')],modes=[...document.querySelectorAll('[data-at]')]
+const range=$('slider')
+let current='stage',seq=0
+function split(n){
+ n=Math.max(0,Math.min(100,Math.round(n)))
+ range.value=n;range.setAttribute('aria-valuetext','原方案 '+n+'%，新方案 '+(100-n)+'%')
+ $('stage').style.setProperty('--at',n+'%')
+ $('cut').hidden=n===100||n===0
+ $('l').hidden=n<23;$('r').hidden=n>77
+ modes.forEach(b=>b.setAttribute('aria-pressed',+b.dataset.at===(n===0||n===100?n:50)))
+}
+range.oninput=()=>split(+range.value)
+modes.forEach(b=>b.onclick=()=>split(+b.dataset.at))
+function apply(key){
+ const [num,name,description,items,view,action]=scenes[key]
+ $('num').textContent=num+'   /   03'
+ $('title').textContent=name
+ $('description').textContent=description
+ $('facts').replaceChildren(...items.map(([k,v])=>{const wrap=document.createElement('div'),b=document.createElement('b');b.textContent=v;wrap.append(k,b);return wrap}))
+ $('jump').href='../?view='+view;$('action').textContent=action
+ choices.forEach(b=>b.setAttribute('aria-pressed',b.dataset.scene===key))
+ $('old').alt='原方案 · '+name;$('fresh').alt='新方案 · '+name
+}
+async function load(key){
+ current=key;const n=++seq;$('stage').setAttribute('aria-busy','true')
+ $('retry').hidden=true
+ const pair=[0,1].map(i=>{let img=new Image;img.src=key+'-'+i+'.webp';return img})
+ try{
+   await Promise.all(pair.map(img=>img.decode()))
+   if(n!==seq)return
+   $('old').src=pair[0].src;$('fresh').src=pair[1].src
+   apply(key);split(key==='stage'?47:50)
+   if(location.hash.slice(1)!==key)history.replaceState(null,'','#'+key)
+ }catch{if(n===seq)$('retry').hidden=false}
+ finally{if(n===seq)$('stage').removeAttribute('aria-busy')}
+}
+$('retry').onclick=()=>load(current)
+choices.forEach(b=>b.onclick=()=>load(b.dataset.scene))
+const requested=()=>Object.hasOwn(scenes,location.hash.slice(1))?location.hash.slice(1):'stage'
+apply('stage');split(47);load(requested());window.onhashchange=()=>load(requested())
+</script>
+</body>
+</html>
