@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#3f0d16">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="description" content="绛庭婚礼。置身 7 米 × 16 米庭院，看花门、花径和仪式台，对照布置图与采购清单。">
+<link rel="icon" type="image/svg+xml" href="./mark.svg">
+<title>绛庭 · 庭院婚礼漫游</title>
+<style>html,body{margin:0;background:#260f16} #loading{position:fixed;inset:0;display:grid;place-items:center;z-index:100;color:white;background:#310f19;font-family:serif}#loading p{text-align:center;letter-spacing:.35em}#loading b{font-weight:400;font-size:32px} #loading small{font:12px sans-serif;opacity:.8}#loading i{display:block;height:2px;background:#e8caa1;transform-origin:0 50%;transform:scaleX(.03);transition:transform .4s}#loading div>span{display:block;width:190px;background:#704049;margin:24px auto 11px} [hidden]{display:none!important}</style>
+  <script type="module" crossorigin src="./assets/index-g1KGuhsf.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CEu7tYg5.css">
+</head>
+<body>
+<div id="loading" role="status"><div><p><b>绛庭</b></p><span><i id="progress"></i></span><small id="phase">正在打开庭院</small></div></div>
+<div id="room">
+ <canvas id="canvas" tabindex="0" aria-label="3D 婚礼场景。拖动转向，W A S D 或方向键移动，Q E 升降，首页键复位。"></canvas>
+ <img id="fallback" alt="当前机位的场景渲染图" hidden>
+ <div class="shade"></div>
+ <div id="markers" hidden></div>
+ <header id="bar">
+  <div class="identity"><button id="brand" aria-label="回到花门入口"><span id="emblem"></span><h1>绛庭</h1></button><div class="sub">庭院婚礼<small>COURTYARD WEDDING</small></div></div>
+  <nav class="switch" aria-label="布置对照">
+   <button id="after" aria-pressed="true">婚礼现场</button><button id="before" aria-pressed="false">原场地</button>
+  </nav>
+  <div class="docs"><button id="plan" class="glass txtbtn"><i data-i="Map"></i>布置图</button><button id="list" class="paper txtbtn"><i data-i="ClipboardList"></i>采购清单</button></div>
+ </header>
+ <div id="tools" class="stack" aria-label="场景工具">
+  <button class="tool" id="sun" aria-label="切换傍晚" data-hint="傍晚灯光" aria-pressed="false"><i data-i="Sun"></i></button>
+  <button class="tool" id="places" aria-label="切换到 12 席" data-hint="切换到 12 席"><i data-i="Armchair"></i><span>24</span></button>
+  <span class="divider"></span>
+  <button class="tool desktop" id="snap" aria-label="保存当前效果图" data-hint="保存效果图"><i data-i="Camera"></i></button>
+  <button class="tool" id="expand" aria-label="全屏欣赏" data-hint="全屏欣赏"><i data-i="Maximize"></i></button>
+  <button class="tool" id="how" aria-label="操作指南" data-hint="操作指南"><i data-i="CircleHelp"></i></button>
+ </div>
+ <div class="bareNote" hidden>原场地模型 <span>7 × 16 m</span><span>玻璃棚高 3.3 m</span><button id="survey" aria-pressed="true">复测点</button></div>
+ <div id="point" hidden></div>
+ <div id="nav">
+  <button id="walk" class="walk">
+   <span><i data-i="Play"></i></span>
+   <span><b>入场漫游</b><small>沿花径走向仪式台</small></span>
+  </button>
+  <div class="views" id="views" aria-label="切换机位"></div>
+  <div class="heightCtrl">
+   <div><button data-lift="1" aria-label="升高视角"><i data-i="ChevronUp"></i></button><button data-lift="-1" aria-label="降低视角"><i data-i="ChevronDown"></i></button></div>
+   <span><b id="height">1.44 m</b><small>视点高度</small></span>
+  </div>
+ </div>
+ <div id="tip"><span class="deskTip"><i data-i="Mouse"></i>拖动环顾 <span></span> 滚轮或 WASD 移动 <span></span> 点击布置看清单</span><span class="touchTip">拖动环顾，左侧摇杆移动，轻点道具看清单</span></div>
+ <div class="joy" aria-label="拖动摇杆移动" id="stick" role="group"><i data-i="ChevronUp"></i><i data-i="ChevronRight"></i><i data-i="ChevronDown"></i><i data-i="ChevronLeft"></i><b></b></div>
+ <div id="toast" role="status"></div>
+ <button id="restore" aria-label="退出全屏" hidden><i data-i="Minimize"></i></button>
+ <div id="problem" hidden><span>当前设备仅显示静态机位图</span><button id="reload">重试 3D</button></div>
+</div>
+<div id="cover" hidden></div>
+<aside id="panel" aria-labelledby="panel-title" aria-modal="true" role="dialog" inert>
+ <div class="head"><h2 id="panel-title"></h2><button class="close" id="closePane" aria-label="关闭面板"><i data-i="X"></i></button></div>
+ <div id="context"></div>
+ <div id="shelf" tabindex="-1"></div>
+ <div id="foot"></div>
+</aside>
+</body></html>
