@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-Hans">
 <head>
+<meta name="referrer" content="no-referrer">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#fcf8f2">
@@ -60,8 +61,8 @@ main{padding:0 0 25px;gap:26px}.viewer{margin:0 -4vw}#stage>span{top:10px;left:1
 <main>
  <section class="viewer" aria-label="两版模型效果">
   <div id="stage">
-   <img id="fresh" src="stage-1.webp" alt="满宽方案主舞台">
-   <img id="old" src="stage-0.webp" alt="原方案主舞台">
+   <img id="fresh" alt="满宽方案主舞台">
+   <img id="old" alt="原方案主舞台">
    <span id="l">原方案</span><span id="r">新方案</span>
    <div id="cut"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6"/></svg></div>
    <input id="slider" aria-label="原方案可见比例" type="range" min="0" max="100" value="47">
@@ -111,12 +112,25 @@ function apply(key){
  choices.forEach(b=>b.setAttribute('aria-pressed',b.dataset.scene===key))
  $('old').alt='原方案 · '+name;$('fresh').alt='新方案 · '+name
 }
+async function getPhoto(key,i) {
+ const file=key+'-'+i+'.webp'
+ const img=new Image()
+ img.referrerPolicy='no-referrer'
+ img.src='https://lwen-blog-static.oss-cn-beijing.aliyuncs.com/jiangting-b1f5e6e8/compare/'+file
+ let timer
+ try {
+  await Promise.race([img.decode(),new Promise((_,reject)=>{timer=setTimeout(reject,5000)})])
+ }catch{
+  img.src=file
+  await img.decode()
+ }finally{clearTimeout(timer)}
+ return img
+}
 async function load(key){
  current=key;const n=++seq;$('stage').setAttribute('aria-busy','true')
  $('retry').hidden=true
- const pair=[0,1].map(i=>{let img=new Image;img.src=key+'-'+i+'.webp';return img})
  try{
-   await Promise.all(pair.map(img=>img.decode()))
+   const pair=await Promise.all([0,1].map(i=>getPhoto(key,i)))
    if(n!==seq)return
    $('old').src=pair[0].src;$('fresh').src=pair[1].src
    apply(key);split(key==='stage'?47:50)
