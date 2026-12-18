@@ -46,17 +46,19 @@ footer{border-top:1px solid var(--rule);padding-top:15px;color:#80696b;font-size
 svg{flex-shrink:0}
 #retry{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fffaf1;border-radius:24px;padding:12px 20px}
 @media(max-width:1000px){main{grid-template-columns:1fr;gap:30px}nav{gap:21px}aside{display:grid;grid-template-columns:1fr 1fr;gap:6px 38px}aside section{grid-column:1}#facts{grid-column:2;grid-row:1 / span 2;margin:0}.jump{justify-self:start}h1{margin:5px 0 9px}.compareSmall{margin-top:12px}}
-@media(max-width:740px){header{flex-wrap:wrap;gap:13px;padding-bottom:0}.brand strong{font-size:23px}.brand img{width:28px;height:28px}.brand{gap:6px}header p{font-size:14px;letter-spacing:.05em;padding-left:10px}.enter{font-size:12px;padding:8px 12px;gap:5px}nav{order:3;width:100%;gap:0;justify-content:space-around}nav button{font-size:14px;margin-bottom:-1px;padding:5px 12px 9px}
+@media(max-width:740px){header{flex-wrap:wrap;gap:13px;padding-bottom:0}.brand strong{font-size:23px}.brand img{width:28px;height:28px}.brand{gap:6px}header p{font-size:14px;letter-spacing:.05em;padding-left:10px}.enter{font-size:12px;padding:8px 12px;gap:5px}nav{order:3;width:100%;gap:0;justify-content:space-around}nav button{font-size:14px;margin-bottom:-1px;padding:5px 4px 9px}
 main{padding:0 0 25px;gap:26px}.viewer{margin:0 -4vw}#stage>span{top:10px;left:12px;padding:3px 10px;font-size:11px}#stage>span+span{right:12px;left:auto}#cut svg{width:33px;height:33px;padding:6px}.compareSmall{margin:13px 4vw 0;gap:4px}.modes button{font-size:12px;min-width:0;padding:5px 10px}.meter{font-size:11px;gap:4px}.meter svg{width:14px}aside{display:block}small{font-size:11px}#description{font-size:14px;line-height:1.8}#facts{margin:14px 0 10px}#facts div{padding:8px 0}#facts b{font-size:18px}.jump{font-size:14px}footer{display:block;padding-top:12px;font-size:12px}.save{margin-top:5px}}
 @media(max-width:360px){.meter svg,header p{display:none}.modes button{padding:4px 8px}}
 @media(max-height:550px) and (orientation:landscape){body{padding-top:7px}header{padding-bottom:6px;flex-wrap:nowrap}header p{display:none}nav{order:0;width:auto;gap:12px}nav button{font-size:13px}.brand strong{font-size:20px}.enter{font-size:12px;padding:6px 10px}main{padding-top:9px;display:grid;grid-template-columns:minmax(0,1fr) minmax(178px,28%);gap:24px}.viewer{margin:0}#stage{max-width:calc((100svh - 116px) * 1.745);margin:auto}.compareSmall{margin:7px auto 0;justify-content:center}.meter{display:none}aside{display:block}aside small,#description{display:none}h1{font-size:20px}#facts{margin:10px 0}#facts div{font-size:12px;padding:6px 0}#facts b{font-size:15px}.jump{font-size:13px}}
+@media(max-width:600px) and (orientation:landscape){header nav{gap:7px}nav button{font-size:12px;padding:3px 2px}.enter{padding:5px 7px;gap:2px}}
+@media(max-width:350px){nav button{font-size:13px}}
 </style>
 </head>
 <body>
 <header>
  <div><a class="brand" href="../"><img src="../mark.svg" alt=""><strong>绛庭</strong></a><p>同机位对照</p></div>
- <nav aria-label="对照机位"><button data-scene="stage" aria-pressed="true">主舞台</button><button data-scene="gate" aria-pressed="false">迎宾花门</button><button data-scene="path" aria-pressed="false">仪式花径</button></nav>
- <a class="enter" href="../?v=velvet-2">进入 3D 漫游 <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
+ <nav aria-label="对照机位"><button data-scene="stage" aria-pressed="true">主舞台</button><button data-scene="gate" aria-pressed="false">迎宾花门</button><button data-scene="path" aria-pressed="false">仪式花径</button><button data-scene="canopy" aria-pressed="false">棚沿花幔</button></nav>
+ <a class="enter" href="../?v=canopy-3">进入 3D 漫游 <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 16 16 4M4 4h12v12"/></svg></a>
 </header>
 <main>
  <section class="viewer" aria-label="两版模型效果">
@@ -87,14 +89,15 @@ const $=k=>document.getElementById(k)
 const scenes={
  stage:['01','满宽仪式台','地台向左右各扩 1.25 米。左侧红幕在玻璃棚上下分段，米白高幕立在露天一侧。音箱移到两翼，用酒红透声网、侧花和烛灯遮挡。',[['地台宽度','4.50 → 7.00 m'],['白幕顶离地','3.15 → 4.80 m'],['红幕顶离地','4.20 m']],'altar&petals=1','看舞台与花瓣雨'],
  gate:['02','花门上的缎结','保留深红团花和内侧白纱。在花门右上方系一只立体奶油白蝴蝶结，两条长尾顺着花柱垂到地面，留出中间的入场空间。',[['缎结宽度','约 1.40 m'],['结心离地','约 2.28 m'],['双尾长度','各约 2.40 m']],'bow','看缎面褶纹'],
- path:['03','酒红丝带花径','沿黑毯铺一条宽缎带，曲线从入口延伸到踏步。红瓣散在两边，白瓣落在缎带上。动态花瓣雨可用漫游页的花朵按钮开关。',[['缎带成形宽','约 1.07 m'],['铺设长度','9.66 m'],['红白花瓣','3,500 ＋ 1,500 片']],'ribbon&petals=1','沿花径看布置']
+ path:['03','酒红丝带花径','沿黑毯铺一条宽缎带，曲线从入口延伸到踏步。红瓣散在两边，白瓣落在缎带上。动态花瓣雨可用漫游页的花朵按钮开关。',[['缎带成形宽','约 1.07 m'],['铺设长度','9.66 m'],['红白花瓣','3,500 ＋ 1,500 片']],'ribbon&petals=1','沿花径看布置'],
+ canopy:['04','棚沿花幔','沿左侧玻璃棚铺五段酒红双层幔，入口再转一段。收褶处用红花、白兰和金色珠穗点缀，棚底垂浅弧象牙纱。左图保留原来的婚礼布置，只撤去雨棚装饰。',[['外沿投影长度','约 13.60 m'],['花扣与珠穗','7 组，共 21 条穗'],['最低流苏离地','约 2.52 m']],'canopy','进入棚沿机位']
 }
 const choices=[...document.querySelectorAll('[data-scene]')],modes=[...document.querySelectorAll('[data-at]')]
 const range=$('slider')
 let current='stage',seq=0
 function split(n){
  n=Math.max(0,Math.min(100,Math.round(n)))
- range.value=n;range.setAttribute('aria-valuetext','原方案 '+n+'%，新方案 '+(100-n)+'%')
+ range.value=n;range.setAttribute('aria-valuetext',$('l').textContent+' '+n+'%，'+$('r').textContent+' '+(100-n)+'%')
  $('stage').style.setProperty('--at',n+'%')
  $('cut').hidden=n===100||n===0
  $('l').hidden=n<23;$('r').hidden=n>77
@@ -104,11 +107,22 @@ range.oninput=()=>split(+range.value)
 modes.forEach(b=>b.onclick=()=>split(+b.dataset.at))
 function apply(key){
  const [num,name,description,items,view,action]=scenes[key]
- $('num').textContent=num+'   /   03'
+ $('num').textContent=num+'   /   04'
  $('title').textContent=name
  $('description').textContent=description
  $('facts').replaceChildren(...items.map(([k,v])=>{const wrap=document.createElement('div'),b=document.createElement('b');b.textContent=v;wrap.append(k,b);return wrap}))
- $('jump').href='../?view='+view;$('action').textContent=action
+ $('jump').href='../?view='+view+'&v=canopy-3';
+ const isRoof=key==='canopy'
+ const oldLabel=isRoof?'无棚幔':'原方案',newLabel=isRoof?'有棚幔':'新方案'
+ $('l').textContent=modes[0].textContent=oldLabel
+ $('r').textContent=modes[2].textContent=newLabel
+ range.setAttribute('aria-label',oldLabel+'可见比例')
+ const save=document.querySelector('.save')
+ save.href=isRoof?'canopy.jpg':'stages.jpg'
+ save.download=isRoof?'绛庭-雨棚对照.jpg':'绛庭-舞台对照.jpg'
+ save.lastChild.nodeValue=isRoof?'保存雨棚对照图':'保存舞台对照图'
+ document.querySelector('.enter').href='../?view='+(isRoof?'canopy':'gate')+'&v=canopy-3'
+ $('action').textContent=action
  choices.forEach(b=>b.setAttribute('aria-pressed',b.dataset.scene===key))
  $('old').alt='原方案 · '+name;$('fresh').alt='新方案 · '+name
 }
@@ -116,7 +130,7 @@ async function getPhoto(key,i) {
  const file=key+'-'+i+'.webp'
  const img=new Image()
  img.referrerPolicy='no-referrer'
- img.src='https://lwen-blog-static.oss-cn-beijing.aliyuncs.com/jiangting-b1f5e6e8/compare/'+file
+ img.src='https://lwen-blog-static.oss-cn-beijing.aliyuncs.com/jiangting-b1f5e6e8/canopy-1218-v3/compare/'+file
  let timer
  try {
   await Promise.race([img.decode(),new Promise((_,reject)=>{timer=setTimeout(reject,5000)})])
